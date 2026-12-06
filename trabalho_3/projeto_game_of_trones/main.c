@@ -1,9 +1,9 @@
-#include "ProjGameofTrones.h"
+#include "proj_gameof_trones.h"
 #include <time.h>
 
 int main() {
 
-    FILE *arq = fopen("A-Storm-of-Swords.txt", "r");
+    FILE *arq = fopen("a_storm_of_swords.txt", "r");
     if (arq == NULL) {
         perror("Erro ao abrir o arq");
         return EXIT_FAILURE;
