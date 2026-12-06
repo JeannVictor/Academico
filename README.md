@@ -1,39 +1,36 @@
-# Trabalho Final - Redes de Computadores
+# Redes de Computadores
 
-![Java](https://img.shields.io/badge/Java-GBN-orange)
-![Python](https://img.shields.io/badge/Python-plots-blue)
-![Shell](https://img.shields.io/badge/Shell-testes-4EAA25)
+Disciplina do 5º período do Bacharelado em Ciência da Computação da UNIFAL-MG. Contém o trabalho final: o protocolo Go-Back-N para transferência confiável de arquivos sobre UDP, com emissor e receptor em processos separados e perdas simuladas.
 
-Implementação do protocolo Go-Back-N (GBN) para transferência confiável de arquivos (imagens) sobre uma rede simulada com perdas, com emissor e receptor rodando em processos separados.
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Shell](https://img.shields.io/badge/Shell-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
 
----
+## Conteúdo
 
-## Organização
-
-| Pasta/Arquivo | Descrição |
+| Caminho | Descrição |
 |---|---|
 | `codigo_redes/src/main/java/gbn/` | Código-fonte Java (`Emissor.java`, `Receptor.java`, `PacoteGBN.java`) |
 | `codigo_redes/input/` | Imagens usadas como entrada nos testes |
-| `codigo_redes/output/` | Imagens de saída geradas pelos testes, com nomes indicando o tamanho da janela (N) e a probabilidade de perda (P) usados |
-| `codigo_redes/run_tests.sh` | Script que roda a bateria de testes variando janela e probabilidade de perda, gerando `resultados.csv` |
-| `codigo_redes/resultados.csv` | Resultados brutos coletados pelos testes |
-| `codigo_redes/como_executar.txt` | Instruções detalhadas de compilação e execução manual do emissor/receptor |
-| `testes/generate_plots.py` | Gera os gráficos (`.png`) e tabelas (`.tex`) a partir de `resultados.csv` |
-| `relatorio_tecnico_redes.pdf` | Relatório técnico do trabalho |
-| `trabalho_final_redes.pdf` | Enunciado do trabalho |
+| `codigo_redes/run_tests.sh` | Bateria de testes variando o tamanho da janela (N) e a probabilidade de perda (P); gera `resultados.csv` |
+| `codigo_redes/como_executar.txt` | Instruções de compilação e execução manual |
+| `testes/generate_plots.py` | Gera os gráficos (`.png`) e as tabelas (`.tex`) a partir dos resultados |
 
----
+## Documentos
 
-## Como rodar
+| Arquivo | Descrição |
+|---|---|
+| [relatorio_tecnico_redes.pdf](./relatorio_tecnico_redes.pdf) | Relatório técnico |
+| [trabalho_final_redes.pdf](./trabalho_final_redes.pdf) | Enunciado |
 
-Compilar (ver detalhes em `codigo_redes/como_executar.txt`):
+## Como executar
+
+Compilação:
 
 ```bash
 cd codigo_redes
 javac -d bin src/main/java/gbn/*.java
 ```
 
-Em dois terminais separados:
+Em dois terminais:
 
 ```bash
 java -cp bin gbn.Receptor
@@ -43,16 +40,17 @@ java -cp bin gbn.Receptor
 java -cp bin gbn.Emissor input/woman.jpg 127.0.0.1:output/woman.jpg 100 0.1
 ```
 
-Para rodar a bateria de testes completa:
+Bateria de testes e gráficos:
 
 ```bash
-cd codigo_redes
 ./run_tests.sh woman.jpg
+cd ../testes && python generate_plots.py
 ```
 
-Para gerar os gráficos a partir dos resultados:
+## Autor
 
-```bash
-cd testes
-python generate_plots.py
-```
+Jeann Victor — [github.com/JeannVictor](https://github.com/JeannVictor)
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
