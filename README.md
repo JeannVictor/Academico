@@ -1,59 +1,31 @@
-# 📚 AEDs I - Algoritmos e Estruturas de Dados I
+# Algoritmos e Estruturas de Dados I
 
-Bem-vindo ao repositório de **Algoritmos e Estruturas de Dados I (AEDs I)**!
-Este repositório reúne os projetos, trabalhos e listas resolvidas durante a disciplina, com o objetivo de construir uma base sólida em algoritmos e estruturas de dados, utilizando a linguagem **C**.
+Disciplina do 1º período do Bacharelado em Ciência da Computação da UNIFAL-MG. Reúne os projetos guiados, os trabalhos práticos e as listas resolvidas em C, de condicionais e laços até vetores, matrizes, registros, funções e arquivos.
 
-![Linguagem C](https://img.shields.io/badge/Linguagem-C-blue) ![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 
----
+## Conteúdo
 
-## 🏗️ Estrutura do Repositório
+| Pasta | Descrição |
+|---|---|
+| [pratica/projetos](./pratica/projetos) | Seis exercícios guiados, em ordem crescente de dificuldade: condicionais e laços, vetores, `struct`, matrizes e funções. |
+| [pratica/trabalhos](./pratica/trabalhos) | Trabalho 1 (cadastro de veículos lido de arquivo) e trabalho 2 (processamento de imagens `.pgm`). |
+| [teoria/listas](./teoria/listas) | Enunciados da lista 1 (laços, acumuladores e séries) e da lista 2 (vetores, matrizes, registros, funções e arquivos). |
+| [teoria/resolucoes](./teoria/resolucoes) | Uma pasta por exercício resolvido, com os arquivos de entrada usados nos testes. |
 
-### 🛠️ [pratica](./pratica)
+Cada pasta tem um README com o detalhamento dos exercícios.
 
-Parte prática da disciplina:
-- [projetos](./pratica/projetos) — seis exercícios guiados, em ordem crescente de dificuldade: condicionais e laços, vetores, `struct`, matrizes e funções.
-- [trabalhos](./pratica/trabalhos) — trabalho 1 (cadastro de veículos lido de arquivo) e trabalho 2 (processamento de imagens `.pgm`).
+## Como executar
 
-### 📖 [teoria](./teoria)
+```bash
+gcc arquivo.c -o programa
+./programa
+```
 
-Parte teórica da disciplina:
-- [listas](./teoria/listas) — enunciados da lista 1 (laços, acumuladores e séries numéricas) e da lista 2 (vetores, matrizes, registros, funções e arquivos).
-- [resolucoes](./teoria/resolucoes) — uma pasta por exercício resolvido em C, com os arquivos de entrada usados nos testes.
+## Autor
 
-Cada pasta tem um README próprio explicando o conteúdo.
+Jeann Victor — [github.com/JeannVictor](https://github.com/JeannVictor)
 
----
+## Licença
 
-## 🖥️ Linguagem Utilizada
-
-Os códigos deste repositório estão escritos em **C**. Para compilar um exercício: `gcc arquivo.c -o programa && ./programa`.
-
----
-
-## 🎯 Objetivo do Repositório
-
-Este repositório serve como registro e referência dos conceitos aprendidos ao longo da disciplina de AEDs I.
-
----
-
-## 👤 Autor
-
-Este repositório foi desenvolvido por **[Jeann Victor](https://github.com/JeannVictor)** como parte da disciplina de **Algoritmos e Estruturas de Dados I (AEDs I)**.
-
----
-
-## 📜 Licença
-
-Este projeto está licenciado sob a [MIT License](./LICENSE). Consulte o arquivo LICENSE para mais detalhes.
-
----
-
-## 🚀 Comece a explorar!
-
-- 👉 [pratica](./pratica)
-- 👉 [teoria](./teoria)
-
----
-
-☮️ **Paz, Amor e Empatia!**
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
