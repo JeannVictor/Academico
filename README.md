@@ -1,57 +1,37 @@
-# 📚 AEDs II - Algoritmos e Estruturas de Dados II
+# Algoritmos e Estruturas de Dados II
 
-Bem-vindo ao repositório de **Algoritmos e Estruturas de Dados II (AEDs II)**!
-Este repositório reúne as implementações das estruturas de dados vistas na teoria e os trabalhos práticos da disciplina, utilizando a linguagem **C**.
+Disciplina do 2º período do Bacharelado em Ciência da Computação da UNIFAL-MG. Reúne as implementações das estruturas de dados vistas na teoria e os trabalhos práticos da disciplina, em C.
 
-![Linguagem C](https://img.shields.io/badge/Linguagem-C-blue) ![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 
----
+## Conteúdo
 
-## 🏗️ Estrutura do Repositório
+| Pasta | Descrição |
+|---|---|
+| [teoria/codigos](./teoria/codigos) | Listas lineares (sequenciais e encadeadas), pilhas, filas, buscas, árvores (binária de busca, heap e de partilha), tabela hash e ordenação (bubble, heap e merge sort). |
+| [pratica/trabalhos](./pratica/trabalhos) | Trabalhos práticos, cada um com README, código, `makefile` e enunciado. |
 
-### 📖 [teoria](./teoria)
+### Trabalhos práticos
 
-[codigos](./teoria/codigos) com as implementações em C de cada estrutura: listas lineares (sequenciais e encadeadas), pilhas, filas, buscas, árvores (binária de busca, heap e de partilha), tabela hash e ordenação (bubble, heap e merge sort), com um README explicando cada uma.
+| Trabalho | Tema | Documentos |
+|---|---|---|
+| [trabalho_1](./pratica/trabalhos/trabalho_1) | Saída de um labirinto com pilha (*backtracking*) | enunciado, relatório |
+| [trabalho_2](./pratica/trabalhos/trabalho_2) | ABB × AVL: tempo de inserção e remoção | enunciado |
+| [trabalho_3](./pratica/trabalhos/trabalho_3) | Ordenação de registros: bubble sort, merge sort e bucket sort | enunciado, relatório |
+| [trabalho_1_2025](./pratica/trabalhos/trabalho_1_2025) | Palíndromos usando apenas uma pilha e uma fila | enunciado |
 
-### 🛠️ [pratica](./pratica)
+## Como executar
 
-[trabalhos](./pratica/trabalhos) práticos, cada um com README, código, `makefile` e enunciado:
-- **trabalho_1** — Saída do labirinto com pilha (*backtracking*).
-- **trabalho_2** — ABB × AVL: tempo de inserção e remoção nas duas árvores.
-- **trabalho_3** — Ordenação de structs: bubble sort, merge sort e bucket sort.
-- **trabalho_1_2025** — Palíndromos usando apenas uma pilha e uma fila.
+Nos trabalhos práticos:
 
----
+```bash
+make
+```
 
-## 🖥️ Linguagem Utilizada
+## Autor
 
-Os códigos deste repositório estão escritos em **C**, com `makefile` nos trabalhos práticos.
+Jeann Victor — [github.com/JeannVictor](https://github.com/JeannVictor)
 
----
+## Licença
 
-## 🎯 Objetivo do Repositório
-
-Este repositório serve como registro e referência das estruturas de dados estudadas ao longo da disciplina de AEDs II.
-
----
-
-## 👤 Autor
-
-Este repositório foi desenvolvido por **[Jeann Victor](https://github.com/JeannVictor)** como parte da disciplina de **Algoritmos e Estruturas de Dados II (AEDs II)**.
-
----
-
-## 📜 Licença
-
-Este projeto está licenciado sob a [MIT License](./LICENSE). Consulte o arquivo LICENSE para mais detalhes.
-
----
-
-## 🚀 Comece a explorar!
-
-- 👉 [teoria](./teoria)
-- 👉 [pratica](./pratica)
-
----
-
-☮️ **Paz, Amor e Empatia!**
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
