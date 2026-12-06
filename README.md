@@ -1,64 +1,43 @@
-# Simulador FAT - Sistema de Arquivos
+# Sistemas Operacionais
 
-![C](https://img.shields.io/badge/C-99-blue)
+Disciplina do 4º período do Bacharelado em Ciência da Computação da UNIFAL-MG. Contém o trabalho final: um simulador do sistema de arquivos FAT (*File Allocation Table*), que usa listas encadeadas para representar a alocação de setores em disco.
 
-## Descrição
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 
-Simulador do sistema de arquivos FAT (File Allocation Table) desenvolvido para a disciplina de Sistemas Operacionais da UNIFAL-MG. O programa simula o gerenciamento de arquivos em disco usando listas encadeadas para representar a alocação de setores.
+## Conteúdo
 
----
+| Arquivo | Descrição |
+|---|---|
+| `main.c` | Programa principal e interface de comandos |
+| `fat.c`, `fat.h` | Estruturas e operações do sistema de arquivos |
+| `makefile` | Compilação |
+| [trabalho_fat.pdf](./trabalho_fat.pdf) | Enunciado |
 
-## Compilação e Execução
-
-**Compilar o projeto:**
+## Como executar
 
 ```bash
 make
-```
-
-**Executar o simulador:**
-
-```bash
 ./fat_simulator
 ```
 
-**Limpar arquivos compilados:**
-
-```bash
-make clean
-```
-
----
-
-## Comandos do Simulador
-
-| Comando | Descrição |
-|---------|-----------|
-| `G` | Gravar um novo arquivo |
-| `D` | Deletar um arquivo existente |
-| `A` | Apresentar conteúdo de um arquivo |
-| `M` | Mostrar estruturas do sistema |
+| Comando | Ação |
+|---|---|
+| `G` | Gravar um arquivo |
+| `D` | Apagar um arquivo |
+| `A` | Mostrar o conteúdo de um arquivo |
+| `M` | Mostrar as estruturas do sistema |
 | `C` | Desfragmentar o disco |
-| `H` | Exibir ajuda com todos os comandos |
-| `F` | Sair do simulador |
+| `H` | Ajuda |
+| `F` | Sair |
 
----
+## Autores
 
-## Estrutura do Projeto
+Jeann Victor Batista, Nicolas Rodrigues Teixeira de Oliveira e Thallysson. Professor: Romário.
 
-```
-fat_simulator/
-├── main.c      # Programa principal e interface do usuário
-├── fat.c       # Implementação das funções do sistema de arquivos
-├── fat.h       # Definições de estruturas e protótipos
-└── Makefile    # Script de compilação
-```
+## Autor
 
----
+Jeann Victor — [github.com/JeannVictor](https://github.com/JeannVictor)
 
-## Informações Acadêmicas
+## Licença
 
-- **Universidade**: UNIFAL-MG
-- **Disciplina**: Sistemas Operacionais
-- **Professor**: Romario
-- **Alunos**: Jeann Victor Batista, Nicolas Rodrigues Texeira de Oliveira, Thallysson
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
