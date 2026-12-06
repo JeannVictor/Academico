@@ -1,58 +1,30 @@
-# 📚 AEDs III - Algoritmos e Estruturas de Dados III
+# Algoritmos e Estruturas de Dados III
 
-Bem-vindo ao repositório de **Algoritmos e Estruturas de Dados III (AEDs III)**!
-Este repositório reúne os trabalhos desenvolvidos durante a disciplina, com foco em grafos, NP-completude e problemas de otimização combinatória, utilizando a linguagem **C**.
+Disciplina do 3º período do Bacharelado em Ciência da Computação da UNIFAL-MG. Reúne os trabalhos sobre NP-completude, otimização combinatória e grafos, com código em C, relatórios e apresentações.
 
-![Linguagem C](https://img.shields.io/badge/Linguagem-C-blue) ![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
----
+## Conteúdo
 
-## 🏗️ Estrutura do Repositório
+| Trabalho | Tema | Documentos |
+|---|---|---|
+| [trabalho_1](./trabalho_1) | Prova de NP-completude do problema da mochila binária, reescrita a partir da prova original (trabalho teórico) | enunciado, relatório, slides |
+| [trabalho_2](./trabalho_2) | Problema do caixeiro viajante por força bruta, com instâncias `.tsp` | enunciado |
+| [trabalho_3](./trabalho_3) | Rede de personagens de *A Storm of Swords*: componentes conexos e centralidade de intermediação (Brandes), com visualização em Python | enunciado, relatório, slides |
 
-### 📝 [Trabalho 1 — Prova de NP-Completude](./trabalho_1)
+Cada trabalho tem um README com a estrutura e as instruções de execução.
 
-Trabalho teórico: escolha de um problema NP-Completo, estudo da prova original de sua NP-completude e reprodução com as próprias palavras. Sem código associado, apenas enunciado e o relatório entregue (`paper.pdf`).
+## Como executar
 
-### 🛠️ [Trabalho 2 — Caixeiro Viajante](./trabalho_2)
+```bash
+make -C trabalho_2                             # caixeiro viajante
+make -C trabalho_3/projeto_game_of_trones      # rede de personagens
+```
 
-Implementação em C do Problema do Caixeiro Viajante (TSP) por força bruta, com instâncias de teste em formato `.tsp`.
+## Autor
 
-### 🛠️ [Trabalho 3 — Análise de rede de personagens](./trabalho_3)
+Jeann Victor — [github.com/JeannVictor](https://github.com/JeannVictor)
 
-Construção de uma rede de relacionamento entre personagens de "A Storm of Swords" (Game of Thrones) a partir do texto bruto, com cálculo de componentes conexos e centralidade de intermediação (algoritmo de Brandes), além de um script Python para visualização interativa do grafo.
+## Licença
 
----
-
-## 🖥️ Linguagem Utilizada
-
-Os códigos deste repositório estão escritos em **C** (com um script auxiliar em **Python** para visualização de grafos no Trabalho 3).
-
----
-
-## 🎯 Objetivo do Repositório
-
-Este repositório serve como registro dos trabalhos práticos e teóricos desenvolvidos ao longo da disciplina de AEDs III.
-
----
-
-## 👤 Autor
-
-Este repositório foi desenvolvido por **[Jeann Victor](https://github.com/JeannVictor)** como parte da disciplina de **Algoritmos e Estruturas de Dados III (AEDs III)**.
-
----
-
-## 📜 Licença
-
-Este projeto está licenciado sob a [MIT License](./LICENSE). Consulte o arquivo LICENSE para mais detalhes.
-
----
-
-## 🚀 Comece a explorar!
-
-- 👉 [Trabalho 1](./trabalho_1)
-- 👉 [Trabalho 2](./trabalho_2)
-- 👉 [Trabalho 3](./trabalho_3)
-
----
-
-☮️ **Paz, Amor e Empatia!**
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).

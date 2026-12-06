@@ -12,7 +12,8 @@ Trabalho de grafos: construção de uma rede de relacionamento entre personagens
 | Caminho | Descrição |
 |---|---|
 | `descricao.pdf` | Enunciado do trabalho |
-| `relatorio_tp3_aedsiii.pdf` | Relatório de apresentação |
+| `relatorio_tp3_aedsiii.pdf` | Relatório do trabalho |
+| `slide_tp3_aedsiii.pdf` | Slides da apresentação |
 | `projeto_game_of_trones/` | Código-fonte em C do projeto (ver detalhes abaixo) |
 | `grafico/` | Script Python (`script_grafo.py`) que lê o grafo gerado (`grafo.csv`) e produz uma visualização interativa (`grafo_exato.html`) da rede com plotly/networkx |
 
