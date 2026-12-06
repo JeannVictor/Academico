@@ -4,7 +4,7 @@
 % Qual é o resultado da seguinte consulta prolog?
 % ?- lenght (A,3),maplist (=('a'),A).
 
-A = ['a','a','a'].
+% A = ['a','a','a'].
 
 %--- Questão 2 --- 
 % Implemente o predricado Prolog xxx/3 para obter o mesmo resultado
@@ -25,9 +25,9 @@ xxx(I,C,[C|Resto]):-
 % nonono(U,L) :- ap(_,[U],L).
 
 % a) Qual é o resultado da consulta abaixo 
-O resultado da consulta é 4.
+% O resultado da consulta é 4.
 
 % b) Dê um nome para o predicado nonono
 % ?- nonono(X,[1,2,3,4])
-Um possivel nome é: ultimoElemento
+% Um possivel nome é: ultimoElemento
 

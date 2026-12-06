@@ -3,14 +3,14 @@
 %--- Questão 1 --- 
 % Converta a fórmula (A ∧ ¬B) → (C ∧ D) na Forma Normal Conjuntiva (conjunção de disjunções).  
 % Apresente os passos da conversão. Sugestão de operações:  
-Passos:
-1. ¬(A ∧ ¬B) ∨ (C ∧ D)  (Eliminação da implicação)
-2. (¬A ∨ ¬¬B) ∨ (C ∧ D)  (Leis de De Morgan)
-3. (¬A ∨ B) ∨ (C ∧ D)    (Eliminação dupla negação)
-4. (¬A ∨ B ∨ C) ∧ (¬A ∨ B ∨ D)  (Distributividade)
+% Passos:
+% 1. ¬(A ∧ ¬B) ∨ (C ∧ D)  (Eliminação da implicação)
+% 2. (¬A ∨ ¬¬B) ∨ (C ∧ D)  (Leis de De Morgan)
+% 3. (¬A ∨ B) ∨ (C ∧ D)    (Eliminação dupla negação)
+% 4. (¬A ∨ B ∨ C) ∧ (¬A ∨ B ∨ D)  (Distributividade)
 
-FNC final:
-(¬A ∨ B ∨ C) ∧ (¬A ∨ B ∨ D)
+% FNC final:
+% (¬A ∨ B ∨ C) ∧ (¬A ∨ B ∨ D)
 
 %--- Questão 2 ---   
 % Considere a seguinte descrição da "Família Silva":  
@@ -20,15 +20,16 @@ FNC final:
 
 % Árvore genealógica da Família Silva:
 
-João e Maria
-├── Cláudia (casada com Lucas, filho de Pedro e Regina)
-│   ├── Leandro
-│   └── Leonardo
-└── Alberto (casado com Jasmine, filha de Júlio e Júlia)
-    ├── Eduardo
-    └── Alice
+% João e Maria
+% ├── Cláudia (casada com Lucas, filho de Pedro e Regina)
+% │   ├── Leandro
+% │   └── Leonardo
+% └── Alberto (casado com Jasmine, filha de Júlio e Júlia)
+%     ├── Eduardo
+%     └── Alice
 
-Representação Prolog:
+% Representação Prolog:
+:- discontiguous pai/2, mae/2.
 pai(joao, claudia).
 mae(maria, claudia).
 pai(joao, alberto).
@@ -48,7 +49,7 @@ mae(julia, jasmine).
 pai(alberto, eduardo).
 mae(jasmine, eduardo).
 pai(alberto, alice).
-mae(jasmine, alice)
+mae(jasmine, alice).
 
 %--- Questão 3 ---  
 % Considerando as relações pai e mãe da questão anterior, escreva a regra Prolog para a relação familiar primo.  
@@ -61,10 +62,10 @@ primo(X, Y) :-
     mae(MaeX, X), mae(MaeY, Y), mae(Avo, MaeX), mae(Avo, MaeY), MaeX \= MaeY;
     
     % Caso onde X é filho do pai e Y é filho da mãe (irmãos do mesmo casal)
-    pai(PaiX, X), mae(MaeY, Y), pai(Avo, PaiX), mae(Avo, MaeY), \+irmaos(PaiX, MaeY);
+    pai(PaiX, X), mae(MaeY, Y), irmaos(PaiX, MaeY);
     
     % Caso onde X é filho da mãe e Y é filho do pai (irmãos do mesmo casal)
-    mae(MaeX, X), pai(PaiY, Y), mae(Avo, MaeX), pai(Avo, PaiY), \+irmaos(MaeX, PaiY).
+    mae(MaeX, X), pai(PaiY, Y), irmaos(MaeX, PaiY).
     
 irmaos(X, Y) :- pai(P, X), pai(P, Y), mae(M, X), mae(M, Y), X \= Y.
 
@@ -75,10 +76,10 @@ irmaos(X, Y) :- pai(P, X), pai(P, Y), mae(M, X), mae(M, Y), X \= Y.
 %nonono([_|B], C) := nonono(B,C).  
 
 %a) Qual é o resultado para a consulta: ?- nonono([2,5,1], X).  
-O resultado da consulta é 5.
+% O resultado da consulta é 5.
 
 %b) Escolha um nome sugestivo para o predicado nonono.  
-penultimo_Lista
+% penultimo_Lista
 
 %--- Questão 5 ---  
 % Escreva um predicado Prolog compara/2, que retorna true se as duas listas são equivalentes (contém o mesmo número de elementos) sem usar outro predicado auxiliar. Exemplo de uso:  
