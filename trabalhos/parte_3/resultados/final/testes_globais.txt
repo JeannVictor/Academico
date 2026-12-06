@@ -1,0 +1,3 @@
+Todas (36 instancias): medianas diferentes em 27; DEA menor em 22, CBOA menor em 5; Wilcoxon p = 0.00077 -> diferenca significativa
+Originais F1-F23 (23 instancias): medianas diferentes em 14; DEA menor em 9, CBOA menor em 5; Wilcoxon p = 0.778 -> sem diferenca significativa
+Deslocadas F1s-F13s (13 instancias): medianas diferentes em 13; DEA menor em 13, CBOA menor em 0; Wilcoxon p = 0.000244 -> diferenca significativa

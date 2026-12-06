@@ -1,0 +1,578 @@
+% Apresentacao do Trabalho Final (Etapa 3) - DCE770 Heuristicas e Metaheuristicas
+% Compilar (nesta pasta):  pdflatex slides.tex   (duas vezes, por causa da barra de progresso)
+% Roteiro de fala de cada slide: roteiro.md
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usetheme{unifal}
+
+% ---------------------------------------------------------------- pseudocodigo no estilo das aulas
+\usepackage[ruled, linesnumbered, vlined]{algorithm2e}
+\SetAlgorithmName{Algoritmo}{algoritmo}{Lista de algoritmos}
+\newcommand{\kwazul}[1]{\textcolor{unifalAzul}{\textbf{#1}}}
+\SetKwSty{kwazul}
+\SetKwInput{Entrada}{\textcolor{unifalVermelho}{Entrada}}
+\SetKwInput{Saida}{\textcolor{unifalVermelho}{Saída}}
+\SetKw{KwRet}{retorne}
+\SetKw{KwTo}{até}
+\SetKwFor{While}{enquanto}{faça}{fim}
+\SetKwFor{For}{para}{faça}{fim}
+\SetKwIF{If}{ElseIf}{Else}{se}{então}{senão se}{senão}{fim}
+\SetCommentSty{texttt}
+\SetKwComment{tcp}{// }{}
+\SetAlFnt{\small}
+\SetAlCapFnt{\small}
+\SetNlSty{}{\color{unifalEscuro}\tiny}{}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\xb}{\mathbf{x}}
+
+\title{CBOA versus Evolução Diferencial adaptativa}
+\subtitle{DCE770 -- Heurísticas e Metaheurísticas · Trabalho Final, Etapa 3}
+\date{Dezembro de 2026}
+\author{Jeann Victor Batista}
+\institute{Departamento de Ciência da Computação -- UNIFAL-MG}
+
+\begin{document}
+
+% ================================================================ CAPA
+\begin{frame}[plain, noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Roteiro}
+  \begin{enumerate}
+    \setlength{\itemsep}{0.25em}
+    \item O problema: otimização contínua e as funções de teste
+    \item O artigo e o algoritmo CBOA
+    \item Reprodução do CBOA (etapa 2)
+    \item Limitações observadas no CBOA
+    \item Heurística escolhida: Evolução Diferencial adaptativa
+    \item Desenho experimental
+    \item Resultados e comparação
+    \item Conclusões
+  \end{enumerate}
+\end{frame}
+
+% ================================================================ 1. PROBLEMA
+\section{O problema}
+
+\begin{frame}{Otimização contínua sem derivadas}
+  \[
+    \min_{\xb \in \Omega} f(\xb), \qquad \Omega = [lb, ub]^n \subset \R^n
+  \]
+  \begin{itemize}
+    \item $f$ é tratada como \alert{caixa-preta}: só se conhecem os valores $f(\xb)$
+    \item Sem gradiente: muitos ótimos locais, descontinuidades, platôs
+    \item Custo medido em \alert{avaliações de $f$}
+    \item Metaheurísticas não garantem o ótimo global: avaliação é experimental
+  \end{itemize}
+  \begin{block}{Teorema do almoço grátis}
+    Nenhum algoritmo é melhor em todas as classes de problemas; a comparação vale para o conjunto testado.
+  \end{block}
+\end{frame}
+
+\begin{frame}{As 23 funções de teste (F1--F23)}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{tabular}{@{}lcl@{}}
+        \toprule
+        Grupo & $n$ & Avalia \\
+        \midrule
+        F1--F7: unimodais & 30 & intensificação \\
+        F8--F13: multimodais & 30 & exploração \\
+        F14--F23: dimensão fixa & 2--6 & equilíbrio \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.6em}
+      \begin{itemize}
+        \small
+        \item Mesmas funções do artigo
+        \item Ótimo global conhecido
+        \item São as \alert{instâncias} do trabalho
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figuras/paisagens.pdf}
+      \fonte{Elaborado pelo autor. $\star$ = ótimo global.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 2. ARTIGO E CBOA
+\section{O artigo e o CBOA}
+
+\begin{frame}{O artigo escolhido}
+  \begin{block}{Título}
+    \emph{A new human-based metahurestic optimization method based on mimicking cooking training}
+  \end{block}
+  \begin{itemize}
+    \item Eva Trojovská e Mohammad Dehghani
+    \item \emph{Scientific Reports}, v.~12, art.~14861, 2022 (acesso aberto)
+    \item Propõe o \alert{Chef-Based Optimization Algorithm (CBOA)}: metaheurística populacional inspirada em um curso de culinária
+  \end{itemize}
+  \begin{block}{Por que este artigo}
+    \begin{itemize}
+      \item Recente e de acesso aberto
+      \item Código MATLAB dos autores disponível: permite reprodução fiel
+      \item Testado em benchmarks clássicos, com resultados detalhados por função
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Da metáfora aos operadores}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        Metáfora & Operador \\
+        \midrule
+        Turma de culinária & $N$ soluções \\
+        Chefs instrutores & $N_C$ melhores \\
+        Melhor chef ($BC$) & Melhor solução \\
+        Estudantes & As $N - N_C$ demais \\
+        Habilidades & Variáveis de $\xb_i$ \\
+        Aprender receita & Ir até um chef \\
+        Praticar sozinho & Busca local \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Notação}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0pt}
+          \item $N$: nº de soluções (30)
+          \item $T$: nº de iterações (1000); $t$: iteração atual
+          \item $n$: nº de variáveis de cada solução
+          \item $\xb_i = (x_{i,1}, \dots, x_{i,n})$: solução $i$
+          \item $f(\xb_i)$: qualidade de $\xb_i$ (menor é melhor)
+          \item $lb$, $ub$: limites inferior e superior
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item $N_C = \max\{1,\ \mathrm{round}(0{,}2\,N\,(1 - t/T))\}$: começa com 6 chefs e termina com 1
+    \item Toda mudança é \alert{gulosa}: só é aceita se melhorar $f$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Fase 1: chefs instrutores}
+  Cada chef $i = 1, \dots, N_C$ faz duas tentativas:
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Eq. 6: aprender com o melhor chef}
+        {\centering $\xb_i' = \xb_i + \mathbf{r} \odot (BC - I\,\xb_i)$\par}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0pt}
+          \item $\xb_i'$: nova posição candidata
+          \item $\mathbf{r}$: um aleatório em $[0, 1]$ por variável
+          \item $\odot$: multiplica variável a variável
+          \item $I$: aleatório em $[1, 2)$
+        \end{itemize}
+        \alert{Ideia:} ir na direção do melhor (exploração)
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Eq. 10: praticar sozinho}
+        {\centering $\xb_i' = \xb_i + \dfrac{lb}{t} + r\,\dfrac{ub - lb}{t}$\par}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0pt}
+          \item $r$: um único aleatório em $[0, 1]$
+          \item Passo sorteado entre $lb/t$ e $ub/t$
+          \item Ex. em $[-100, 100]$: passo em $[-100, 100]$ para $t = 1$; em $[-1, 1]$ para $t = 100$
+        \end{itemize}
+        \alert{Ideia:} busca local cada vez mais fina (intensificação)
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Fase 2: estudantes}
+  Cada estudante $i$ sorteia um chef $C_k$ (um dos $N_C$ melhores) e faz três tentativas:
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Eq. 12: seguir o chef}
+        {\centering $\xb_i' = \xb_i + r\,(C_k - I\,\xb_i)$\par}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0pt}
+          \item $C_k$: chef sorteado
+          \item $r \in [0, 1]$, $I \in [1, 2)$
+          \item Todas as variáveis mudam
+        \end{itemize}
+        \alert{Ideia:} chegar perto do chef
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Eq. 14: copiar}
+        {\centering $x_{i,j}' = C_{k,j}$\par}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0pt}
+          \item $x_{i,j}$: variável $j$ do estudante $i$
+          \item $j$ sorteado entre $1$ e $n$
+          \item Só a variável $j$ muda
+        \end{itemize}
+        \alert{Ideia:} aprender uma habilidade
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Eq. 16: praticar}
+        {\centering $x_{i,j}' = x_{i,j} + \dfrac{lb_j}{t} + r\,\dfrac{ub_j - lb_j}{t}$\par}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0pt}
+          \item Mesma busca local da Eq. 10
+          \item Mas em uma só variável $j$
+          \item $lb_j, ub_j$: limites de $x_j$
+        \end{itemize}
+        \alert{Ideia:} ajuste fino
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.2em}
+  {\small Custo: chef 2 avaliações; estudante 3 $\Rightarrow$ cerca de 87 avaliações de $f$ por iteração ($N = 30$)}
+\end{frame}
+
+\begin{frame}{Pseudocódigo do CBOA}
+  \vspace{-0.3em}
+  \begin{algorithm}[H]
+    \caption{Chef-Based Optimization Algorithm}
+    \Entrada{$f$, limites $lb, ub$, $N$, $T$}
+    Gerar e avaliar $N$ soluções aleatórias\;
+    \For{$t \leftarrow 1$ \KwTo $T$}{
+      Ordenar a população; definir $N_C$ chefs e $BC$\;
+      \For{cada chef $i$}{
+        Tentar Eq.~6 e Eq.~10 \tcp*{aceita se melhorar}
+      }
+      \For{cada estudante $i$}{
+        Sortear chef $C_k$; tentar Eq.~12, 14 e 16 \tcp*{aceita se melhorar}
+      }
+    }
+    \KwRet{melhor solução encontrada}\;
+  \end{algorithm}
+\end{frame}
+
+% ================================================================ 3. REPRODUCAO
+\section{Reprodução do CBOA}
+
+\begin{frame}{Implementação e validação (etapa 2)}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{itemize}
+        \small
+        \item Python 3 + NumPy
+        \item Igual \alert{bit a bit} a uma tradução linha a linha do \texttt{CBOA.m}
+        \item 20 execuções, $N = 30$, $T = 1000$
+        \item Teste $z$ de Welch contra a média publicada
+      \end{itemize}
+      \begin{block}{Resultado}
+        \textbf{22 de 23} funções equivalentes ao artigo; F14 pior
+      \end{block}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lrrc@{}}
+        \toprule
+        Função & Python & Artigo & $z$ \\
+        \midrule
+        F1 & 0 & 0 & 0 \\
+        F5 & $2{,}0\!\times\!10^{-4}$ & $3{,}1\!\times\!10^{-4}$ & $-1{,}8$ \\
+        F8 & $-11429$ & $-11417$ & $-0{,}1$ \\
+        F14 & $1{,}642$ & $0{,}998$ & \textcolor{unifalVermelho}{$+2{,}5$} \\
+        F20 & $-3{,}310$ & $-3{,}322$ & $+1{,}5$ \\
+        \bottomrule
+      \end{tabular}
+      \fonte{Média de 20 execuções. Elaborado pelo autor.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 4. LIMITACOES
+\section{Limitações do CBOA}
+
+\begin{frame}{Viés para a origem}
+  \begin{columns}[c]
+    \begin{column}{0.30\textwidth}
+      \begin{itemize}
+        \small
+        \item Ótimo de F1, F9 e F10 em $\xb = \mathbf{0}$
+        \item Teste: deslocar o ótimo, $f(\xb - \mathbf{s})$
+        \item Mesma dificuldade
+        \item Ótimo em 0: sempre acerta
+        \item Deslocado: \alert{nunca} acerta
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.69\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figuras/vies_origem.pdf}
+      \fonte{CBOA, 51 execuções; traço = mediana. Elaborado pelo autor.}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Causa}
+    Em $\xb_i + r\,(BC - I\,\xb_i) = (1 - rI)\,\xb_i + r\,BC$, com $I \ge 1$, o fator $(1 - rI)$ encolhe $\xb_i$ em direção ao zero.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Ótimos locais em funções multimodais}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \small
+        \item F8 (Schwefel): \alert{nenhuma} execução atinge o ótimo
+        \item F14: 21 de 51 execuções em ótimos locais (até 10,8)
+        \item F15, F19, F20: algumas execuções presas
+        \item Seleção gulosa sem mecanismo de escape
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figuras/taxa_sucesso.pdf}
+      \fonte{51 execuções. Elaborado pelo autor.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 5. HEURISTICA ESCOLHIDA
+\section{Heurística escolhida: DE adaptativa}
+
+\begin{frame}{Por que Evolução Diferencial?}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Alternativa & Problema no contexto contínuo & Base \\
+    \midrule
+    AG / BRKGA & cruzamento só copia valores existentes & Aula 18 \\
+    PSO & enxame tende a convergir cedo nas multimodais & Aula 19 \\
+    DE com $F$, $CR$ fixos & não há $F$, $CR$ bons para todos os problemas & Aula 19 \\
+    \textbf{DE adaptativa} & passo se ajusta à população; $F$, $CR$ aprendidos & JADE \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{block}{Escolha}
+    DE adaptativa no estilo do JADE (Zhang e Sanderson, 2009), implementada em Python,
+    com o mesmo orçamento do CBOA.
+  \end{block}
+\end{frame}
+
+\begin{frame}{DE clássica $\times$ DE adaptativa}
+  \centering
+  \begin{tikzpicture}[
+      caixa/.style={draw=unifalAzul, fill=unifalClaro, rounded corners=2pt, minimum height=0.8cm,
+                    minimum width=2.3cm, align=center, font=\small},
+      seta/.style={-{Stealth}, unifalEscuro, line width=0.7pt}]
+    \node[caixa] (pop) {População\\$p$ vetores};
+    \node[caixa, right=0.6cm of pop, draw=unifalVermelho] (mut) {Mutação\\current-to-pbest};
+    \node[caixa, right=0.6cm of mut] (cx) {Cruzamento\\binomial};
+    \node[caixa, right=0.6cm of cx] (sel) {Seleção\\gulosa};
+    \node[caixa, below=0.7cm of cx, draw=unifalVermelho] (ad) {Adapta $\mu_F$, $\mu_{CR}$};
+    \draw[seta] (pop) -- (mut);
+    \draw[seta] (mut) -- (cx);
+    \draw[seta] (cx) -- (sel);
+    \draw[seta] (sel) |- (ad);
+    \draw[seta] (ad) -| node[pos=0.25, below, font=\scriptsize]{próxima geração} (pop);
+  \end{tikzpicture}
+  \vspace{0.5em}
+
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    & DE clássica (aula 19) & DE adaptativa \\
+    \midrule
+    Mutação & DE/rand/1 & \alert{current-to-pbest/1} \\
+    $F$ e $CR$ & fixos & \alert{sorteados e aprendidos} \\
+    Cruzamento e seleção & binomial, gulosa & iguais \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{As duas mudanças}
+  \begin{block}{1. Mutação current-to-pbest/1}
+    \[ \mathbf{v}_i = \xb_i + F_i\,(\xb_{pbest} - \xb_i) + F_i\,(\xb_{r_1} - \xb_{r_2}) \]
+  \end{block}
+  \begin{itemize}
+    \small
+    \item Anda na direção de um dos \alert{10\% melhores}, mais uma diferença aleatória
+    \item Sorteado entre os melhores: não colapsa todos em um ponto só
+  \end{itemize}
+  \begin{block}{2. Parâmetros aprendidos}
+    $F_i \sim \mathrm{Cauchy}(\mu_F, 0{,}1)$, \quad $CR_i \sim \mathcal{N}(\mu_{CR}, 0{,}1)$
+  \end{block}
+  \begin{itemize}
+    \small
+    \item A cada geração, $\mu_F$ e $\mu_{CR}$ se aproximam dos valores que \alert{geraram melhorias}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pseudocódigo da DE adaptativa}
+  \vspace{-0.6em}
+  \begin{algorithm}[H]
+    \caption{DE adaptativa (estilo JADE)}
+    \Entrada{$f$, limites, $p$, orçamento $E$}
+    Gerar e avaliar $P^0$; \ $\mu_F \leftarrow 0{,}5$; \ $\mu_{CR} \leftarrow 0{,}5$\;
+    \While{avaliações $< E$}{
+      $S_F, S_{CR} \leftarrow \emptyset$\;
+      \For{$i \leftarrow 1$ \KwTo $p$}{
+        Sortear $F_i$, $CR_i$\;
+        $\mathbf{v}_i \leftarrow$ mutação current-to-pbest; \ $\mathbf{u}_i \leftarrow$ cruzamento binomial$(\xb_i, \mathbf{v}_i)$\;
+        \If{$f(\mathbf{u}_i) \le f(\xb_i)$}{
+          $\xb_i \leftarrow \mathbf{u}_i$; \ guardar $F_i$ em $S_F$ e $CR_i$ em $S_{CR}$ \tcp*{se melhorou}
+        }
+      }
+      $\mu_F \leftarrow 0{,}9\,\mu_F + 0{,}1\,\mathrm{media}_L(S_F)$; \ $\mu_{CR} \leftarrow 0{,}9\,\mu_{CR} + 0{,}1\,\mathrm{media}(S_{CR})$\;
+    }
+    \KwRet{melhor solução encontrada}\;
+  \end{algorithm}
+\end{frame}
+
+% ================================================================ 6. DESENHO EXPERIMENTAL
+\section{Desenho experimental}
+
+\begin{frame}{Ajuste de parâmetros}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \small
+        \item Instâncias \alert{separadas} do teste: F1--F13 deslocadas com outra semente
+        \item Grade: $p \in \{20, 30, 50, 75, 100\}$, $p_{best} \in \{5, 10, 20\%\}$
+        \item 10 execuções; critério: menor posto médio
+        \item Friedman: $p$-valor $= 5\times10^{-5}$
+        \item Escolha: $p = 75$, $p_{best} = 10\%$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figuras/ajuste_pop.pdf}
+      \fonte{15 configurações, 13 instâncias. Elaborado pelo autor.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Comparação justa}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \small
+        \item \textbf{Orçamento}: 86.948 avaliações \\ (o que o CBOA gasta com $N=30$, $T=1000$)
+        \item \textbf{Instâncias}: F1--F23 originais + F1s--F13s deslocadas (36)
+        \item \textbf{Execuções}: \alert{51} por função e algoritmo (padrão da CEC 2017)
+        \item CBOA na configuração do artigo
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Análise estatística ($\alpha = 0{,}05$)}
+        \small
+        \begin{itemize}
+          \item Por função: Mann-Whitney
+          \item Global: Wilcoxon pareado sobre as medianas das funções
+          \item Diferenças $< 10^{-8}$ contam como empate
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Por que avaliações e não iterações}
+    Uma iteração do CBOA custa cerca de 87 avaliações; uma geração da DE, 75.
+  \end{alertblock}
+\end{frame}
+
+% ================================================================ 7. RESULTADOS
+\section{Resultados e comparação}
+
+\begin{frame}{Placar por função}
+  \centering
+  \includegraphics[width=0.85\textwidth]{figuras/placar.pdf}
+  \fonte{Mann-Whitney, $\alpha = 0{,}05$; 51 execuções. Elaborado pelo autor.}
+  \begin{itemize}
+    \small
+    \item Deslocadas: a DE adaptativa vence o CBOA em \alert{13 de 13}
+    \item Originais: CBOA vence em F3, F4, F9 (ótimo na origem), F5 e F7
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Distribuição dos resultados}
+  \centering
+  \includegraphics[width=\textwidth]{figuras/boxplots.pdf}
+  \fonte{51 execuções por algoritmo. Elaborado pelo autor.}
+  \begin{itemize}
+    \small
+    \item F8: DE atinge o ótimo em 50/51; CBOA em 0/51
+    \item F14: DE em 51/51; CBOA em 30/51
+    \item F5 (Rosenbrock) e F7 (ruído): CBOA é melhor
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Convergência}
+  \centering
+  \includegraphics[width=0.95\textwidth]{figuras/convergencia.pdf}
+  \fonte{Mediana de 51 execuções; eixo $x$ em avaliações. Elaborado pelo autor.}
+  \begin{itemize}
+    \small
+    \item CBOA converge rápido e estaciona (F8, F9s)
+    \item DE explora mais devagar e refina no fim do orçamento
+    \item F5: CBOA é melhor do início ao fim
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Análise estatística}
+  \centering
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Conjunto & Funções & DE melhor & CBOA melhor & Wilcoxon ($p$) \\
+    \midrule
+    Todas & 36 & 22 & 5 & $\mathbf{7{,}7\times10^{-4}}$ \\
+    Originais & 23 & 9 & 5 & $0{,}78$ \\
+    Deslocadas & 13 & 13 & 0 & $\mathbf{2{,}4\times10^{-4}}$ \\
+    \bottomrule
+  \end{tabular}
+  \fonte{Comparação das medianas por função; as demais funções empatam. Elaborado pelo autor.}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item Todas e deslocadas: a DE adaptativa é \alert{significativamente melhor}
+    \item Originais: \alert{sem diferença significativa}
+  \end{itemize}
+\end{frame}
+
+% ================================================================ 8. CONCLUSOES
+\section{Conclusões}
+
+\begin{frame}{Conclusões}
+  \begin{itemize}
+    \item CBOA reproduzido com fidelidade: 22 de 23 funções equivalentes ao artigo
+    \item Parte do desempenho do CBOA vem do \alert{viés para a origem}
+    \item DE adaptativa é significativamente melhor no conjunto completo ($p = 7{,}7\times10^{-4}$)
+    \item Nas 23 funções originais: \alert{sem diferença significativa} ($p = 0{,}78$)
+  \end{itemize}
+  \begin{block}{Limitações e trabalhos futuros}
+    \begin{itemize}
+      \item CBOA melhor em F5 (Rosenbrock) e F7 (ruído)
+      \item Conclusões valem para as 36 instâncias testadas; avaliar na CEC 2017
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Referências}
+  \scriptsize
+  \begin{itemize}
+    \item TROJOVSKÁ, E.; DEHGHANI, M. A new human-based metaheuristic optimization method based on mimicking cooking training. \textbf{Scientific Reports}, v.~12, art.~14861, 2022.
+    \item STORN, R.; PRICE, K. Differential Evolution: a simple and efficient heuristic for global optimization over continuous spaces. \textbf{Journal of Global Optimization}, v.~11, p.~341--359, 1997.
+    \item ZHANG, J.; SANDERSON, A. C. JADE: adaptive differential evolution with optional external archive. \textbf{IEEE Transactions on Evolutionary Computation}, v.~13, n.~5, p.~945--958, 2009.
+    \item AWAD, N. H. et al. \textbf{Problem definitions and evaluation criteria for the CEC 2017 special session and competition on single objective real-parameter numerical optimization}. Technical Report, Nanyang Technological University, 2016.
+    \item WOLPERT, D. H.; MACREADY, W. G. No free lunch theorems for optimization. \textbf{IEEE Transactions on Evolutionary Computation}, v.~1, n.~1, p.~67--82, 1997.
+    \item CARVALHO, I. A. On the statistical evaluation of algorithmic's computational experimentation with infeasible solutions. \textbf{Information Processing Letters}, 2019.
+  \end{itemize}
+\end{frame}
+
+{\setbeamercolor{background canvas}{bg=unifalEscuro}
+\begin{frame}[plain, noframenumbering]
+  \centering\vfill
+  {\color{white}\Large OBRIGADO!\par\vspace{0.6em}\normalsize Perguntas?\par}
+  \vfill
+\end{frame}}
+
+\end{document}
