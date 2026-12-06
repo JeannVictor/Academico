@@ -4,7 +4,7 @@ import Data.Char
 --ou multiplicar os elementos, caso contrário 
 
 
-'a' [1,2,3,4] == 10  '! ' [1,2,3,4] = 24
+-- 'a' [1,2,3,4] == 10  '! ' [1,2,3,4] = 24
 -- Minha implementação
 f1:: Char -> [Int] -> Int
 f1 x y 
@@ -27,7 +27,7 @@ f1_E c x
 {- reescreva f1 usando casamento de padrão -}
 
 f2::Char->[Int]->Int
-f2 c x   = f2_aux (isAlpha x || isDigit x) x
+f2 c x   = f2_aux (isAlpha c || isDigit c) x
 
 f2_aux::Bool->[Int]->Int
 f2_aux True   []   = 0

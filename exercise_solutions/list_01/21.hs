@@ -3,6 +3,9 @@
 {- Qual é o resultado da avaliação da expressão 10 &- 3 &- 2?
     Explique esses resultados. -}
 
+-- Obs: o Haskell não deixa declarar o mesmo operador mais de uma vez no arquivo,
+-- então só a versão (a) fica ativa. Pra testar as outras, comenta a (a) e descomenta a que quiser.
+
 -- (a) infixl 6 &-
 infixl 6 &-
 (&-) :: Int -> Int -> Int
@@ -14,9 +17,9 @@ x &- y = x - 2 * y
 -----------------------------------------------------------------------------------------------------------
 
 -- (b) infixr 6 &-
-infixr 6 &-
-(&-) :: Int -> Int -> Int
-x &- y = x - 2 * y
+-- infixr 6 &-
+-- (&-) :: Int -> Int -> Int
+-- x &- y = x - 2 * y
 -- Aqui, a associatividade é à direita.
 -- Assim, a expressão é interpretada como: 10 &- (3 &- 2)
 -- Primeiro: 3 &- 2 = 3 - 2*2 = -1
@@ -25,9 +28,9 @@ x &- y = x - 2 * y
 -----------------------------------------------------------------------------------------------------------
 
 -- (c) infix 6 &-
-infix 6 &-
-(&-) :: Int -> Int -> Int
-x &- y = x - 2 * y
+-- infix 6 &-
+-- (&-) :: Int -> Int -> Int
+-- x &- y = x - 2 * y
 -- Neste caso, o operador não possui associatividade.
 -- Portanto, a expressão 10 &- 3 &- 2 é ambígua e não pode ser interpretada sem parênteses.
 -- Resultado: erro de compilação
@@ -38,9 +41,9 @@ x &- y = x - 2 * y
 como: (a) infix 6 &-; e (b) infix 8 &-? Explique esses resultados. -}
 
 -- (a) infix 6 &-
-infix 6 &-
-(&-) :: Int -> Int -> Int
-x &- y = x - 2 * y
+-- infix 6 &-
+-- (&-) :: Int -> Int -> Int
+-- x &- y = x - 2 * y
 -- Neste caso, a precedência do operador &- (nível 6) é menor que a da multiplicação (*) (nível 7).
 -- Assim, a multiplicação é avaliada primeiro: 3 * 2 = 6
 -- Depois: 10 &- 6 = 10 - 2*6 = 10 - 12 = -2
@@ -48,9 +51,9 @@ x &- y = x - 2 * y
 -----------------------------------------------------------------------------------------------------------
 
 -- (b) infix 8 &-
-infix 8 &-
-(&-) :: Int -> Int -> Int
-x &- y = x - 2 * y
+-- infix 8 &-
+-- (&-) :: Int -> Int -> Int
+-- x &- y = x - 2 * y
 -- Aqui, a precedência do operador &- (nível 8) é maior que a da multiplicação (*) (nível 7).
 -- Portanto, a expressão é avaliada como: (10 &- 3) * 2
 -- Primeiro: 10 &- 3 = 10 - 2*3 = 4

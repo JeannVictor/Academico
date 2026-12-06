@@ -26,5 +26,6 @@ separa2 :: [Int] -> ([Int],[Int])
 separa2 xs = ([ x|x <- xs, x `mod` 2 /= 0 ],[ x|x <- xs, x `mod` 2 == 0 ])
 
 -- Versão com Funções de Alta Ordem
-separa3 :: [Int] -> ([Int],[Int])
-separa3 xs = 
+-- Não resolvido
+-- separa3 :: [Int] -> ([Int],[Int])
+-- separa3 xs = 

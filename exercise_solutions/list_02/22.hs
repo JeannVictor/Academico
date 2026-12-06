@@ -3,10 +3,12 @@ na lista e responda:-}
 
 
 procuraElemento :: Int -> [Int] -> Bool
+procuraElemento _ [] = False
 procuraElemento n (x:xs) = n == x || procuraElemento n xs
 
 procuraElemento2 :: Int -> [Int] -> Bool
-procuraElemento2 n (x:xs) = procuraElemento n xs || n == x
+procuraElemento2 _ [] = False
+procuraElemento2 n (x:xs) = procuraElemento2 n xs || n == x
 
 
 
@@ -14,9 +16,9 @@ procuraElemento2 n (x:xs) = procuraElemento n xs || n == x
 --diferença existente na computação das duas funções?
 
 --(b) Qual implementação é mais eficiente?
-Basicamente, no melhor caso possivel, que é quando o primeiro elemento já satifaz
-a função , a implementação da A é melhor. Haja vista, que ela logo de cara, já da o resultado
+-- Basicamente, no melhor caso possivel, que é quando o primeiro elemento já satifaz
+-- a função , a implementação da A é melhor. Haja vista, que ela logo de cara, já da o resultado
 
-Enquanto a implementação da A irá verificar primeiro a lista para depois verificar a cabeça,
-portanto na a implementação da A é mais eficiente...
+-- Enquanto a implementação da B irá verificar primeiro a lista para depois verificar a cabeça,
+-- portanto na a implementação da A é mais eficiente...
 

@@ -41,7 +41,7 @@ possui:: (a,Bool) -> Bool
 possui a = snd (a) -- Função
 
 --b) Apresente um cabeçalho para a função limite. Caso algum tipo não seja rígido, use o tipo genérico.
-limite :: [a] -> [(b,a)]
+limite :: [a] -> (Int, [a])
 limite [] = (0, []) -- Função
 limite x = (length x, x) -- Função
 
@@ -59,7 +59,7 @@ funT p h t (a:x)
    | otherwise = funT p h t x 
 
 -- Chamada
-funT muda limite possui [([1,19],True)]
+chamada = funT muda limite possui [([1,19],True)]
 --e) Para a chamada da função funT que você propôs no item anterior, informe qual será a saída que o programa apresentará.
 -- Saída da chamada
--- (2,[19,1])
+-- [(2,[19,1])]

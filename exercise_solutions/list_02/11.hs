@@ -8,9 +8,9 @@ unfold p h t x
     | p x = []
     | otherwise = h x : unfold p h t (t x)
 
-p:: (a -> Bool)
-h:: (a -> b -> b)
-t:: (a -> a)
+-- p:: (a -> Bool)
+-- h:: (a -> b -> b)
+-- t:: (a -> a)
 
 -- x is just a variable
 -- p has to be a fuction that return Bool

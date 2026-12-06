@@ -2,4 +2,4 @@
 de recursividade do operador de multiplicação. Mostre como 2 &! 3 é calculado utilizando a
 função que você definiu.-}
 
-faço depois
+-- Não resolvido (faço depois)
