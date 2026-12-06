@@ -1,0 +1,414 @@
+/* App shell: navy top bar with centered content on wide screens, bottom bar on narrow ones */
+
+.app {
+  min-height: 100vh;
+}
+
+/* ---------- logo mark ---------- */
+
+.logo {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.logo__bg { fill: var(--c-logo-bg); }
+.logo__book-1 { fill: var(--c-logo-book-1); }
+.logo__book-2 { fill: var(--c-logo-book-2); }
+.logo__book-3 { fill: var(--c-logo-book-3); }
+.logo__ribbon { fill: var(--c-logo-ribbon); }
+.logo__shelf { fill: var(--c-logo-shelf); }
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--c-cloth);
+  box-shadow: var(--shadow-1);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  max-width: var(--content-max);
+  min-height: var(--topbar-height);
+  margin: 0 auto;
+  padding: 0 var(--s-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--touch);
+  margin-right: auto;
+  color: var(--c-cloth-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-regular);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:focus-visible {
+  outline-offset: 4px;
+}
+
+.topnav {
+  display: none;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.topnav__list,
+.bottom-bar__list,
+.more-sheet__list,
+.account-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topnav__list {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.topnav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--s-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  color: var(--c-cloth-ink-soft);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--d-fast) var(--ease-out), background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out);
+}
+
+.topnav__link:hover {
+  color: var(--c-cloth-ink);
+  background: var(--c-cloth-hi);
+}
+
+/* the current section is a filled pill */
+.topnav__link[aria-current="page"] {
+  color: var(--c-cloth-ink);
+  background: var(--c-cloth-hi);
+  border-color: var(--c-cloth-line);
+}
+
+.topbar__actions {
+  display: none;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* ---------- account menu ---------- */
+
+.account {
+  position: relative;
+}
+
+/* .topbar prefix: wins over .btn (components.css loads after this file) */
+.topbar .account__button {
+  color: var(--c-cloth-ink);
+  max-width: 14rem;
+}
+
+.account__button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar .account__button:hover:not(:disabled) {
+  background: var(--c-cloth-hi);
+}
+
+.account__button svg {
+  transition: transform var(--d-fast) var(--ease-out);
+}
+
+.account__button[aria-expanded="true"] svg:last-child {
+  transform: rotate(90deg);
+}
+
+.account-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--s-2));
+  min-width: 12rem;
+  padding: var(--s-2) 0;
+  border-radius: var(--r-md);
+  background: var(--c-page);
+  box-shadow: var(--shadow-3);
+  animation: rise var(--d-fast) var(--ease-out);
+}
+
+.account-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 var(--s-4);
+  border: 0;
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-menu__item svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.account-menu__item:hover {
+  background: var(--c-page-sunk);
+}
+
+.account-menu__item:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- main column: centered ---------- */
+
+.main {
+  padding: var(--s-5) var(--s-4) calc(var(--bottom-bar-height) + var(--s-8));
+  outline: none;
+}
+
+.main__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.page-head__text {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.page-head__meta {
+  color: var(--c-ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* "Add book" in the page header only on wide screens (the floating button covers narrow ones);
+   .page-head prefix so it wins over .btn, defined later */
+.page-head .page-head__add {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .page-head .page-head__add {
+    display: inline-flex;
+  }
+}
+
+/* ---------- bottom bar (narrow screens) ---------- */
+
+.bottom-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  height: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--c-cloth);
+  box-shadow: var(--shadow-2);
+}
+
+.bottom-bar__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100%;
+}
+
+.bottom-bar__link {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-cloth-ink-soft);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bottom-bar__link svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.bottom-bar__link[aria-current="page"],
+.bottom-bar__link[aria-expanded="true"],
+.bottom-bar__link.is-current {
+  color: var(--c-brass-fill);
+}
+
+.bottom-bar__link:focus-visible {
+  outline-offset: -4px;
+}
+
+/* extra class so it wins over .btn, which is defined later */
+.app .fab {
+  position: fixed;
+  right: var(--s-4);
+  bottom: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom) + var(--s-4));
+  z-index: 21;
+  box-shadow: var(--shadow-2);
+}
+
+/* sheet with the sections that do not fit in the bottom bar */
+.more-sheet {
+  position: fixed;
+  inset: auto 0 calc(var(--bottom-bar-height) + env(safe-area-inset-bottom));
+  z-index: 19;
+  padding: var(--s-2) 0;
+  background: var(--c-cloth);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  box-shadow: var(--shadow-3);
+  animation: sheet-up var(--d-base) var(--ease-out);
+}
+
+.sheet-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 var(--s-5);
+  border: 0;
+  background: none;
+  color: var(--c-cloth-ink-soft);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sheet-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.sheet-link:hover,
+.sheet-link[aria-current="page"] {
+  color: var(--c-cloth-ink);
+  background: var(--c-cloth-hi);
+}
+
+.sheet-link:focus-visible {
+  outline-offset: -3px;
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- wide screens: full top bar, no bottom bar ---------- */
+
+@media (min-width: 1100px) {
+  .topnav {
+    display: flex;
+  }
+
+  .topbar__actions {
+    display: flex;
+  }
+
+  .main {
+    padding: var(--s-6) var(--s-6) var(--s-8);
+  }
+
+  .bottom-bar,
+  .app .fab,
+  .more-sheet {
+    display: none;
+  }
+}
+
+/* ---------- sign-in screen ---------- */
+
+.auth {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--s-5) var(--s-4);
+  background: var(--c-cloth);
+}
+
+.auth__card {
+  width: min(100%, 26rem);
+  padding: var(--s-6) var(--s-5);
+  background: var(--c-page);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-3);
+  animation: rise var(--d-slow) var(--ease-out);
+}
+
+.auth__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
+  font-size: var(--fs-lg);
+}
+
+.auth__brand .logo {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.auth__lede {
+  margin-bottom: var(--s-5);
+  color: var(--c-ink-soft);
+}
+
+.auth__switch {
+  margin-top: var(--s-4);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.auth__hint {
+  margin-top: var(--s-4);
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-page-sunk);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
