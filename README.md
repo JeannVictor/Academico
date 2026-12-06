@@ -1,47 +1,27 @@
-# 🖼️ Processamento de Imagens
+# Processamento de Imagens
 
-Bem-vindo ao repositório de **Processamento de Imagens**!
-Este repositório reúne os códigos desenvolvidos durante as aulas e o trabalho final da disciplina, em **C**.
+Disciplina do 5º período do Bacharelado em Ciência da Computação da UNIFAL-MG. Reúne os códigos desenvolvidos nas aulas e o trabalho final da disciplina, em C.
 
 ![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 
----
+## Conteúdo
 
-## 🏗️ Estrutura do Repositório
+| Pasta | Descrição |
+|---|---|
+| [codigos](./codigos) | Exemplos das aulas e das listas, por capítulo (`cap_2/`) e lista (`lista_1/`), e um detector de bordas de Sobel (`sobel.c`). |
+| [trabalho_final](./trabalho_final) | Codificação e decodificação de contornos de imagens binárias com código de cadeia (*chain code*). Enunciado em `atividade_codigo_cadeia.pdf`. |
 
-### 🛠️ [codigos](./codigos)
+## Como executar
 
-Códigos em C desenvolvidos durante as aulas e listas de exercícios, organizados por capítulo/lista (`cap_2/`, `lista_1/`) e um código de detecção de bordas (`sobel.c`). São exemplos avulsos, sem projeto/build formal.
+```bash
+cd trabalho_final
+make
+```
 
-### 🚀 [trabalho_final](./trabalho_final)
+## Autor
 
-Trabalho final da disciplina: codificação e decodificação de contornos de imagens binárias usando código de cadeia (chain code). Ver README próprio.
+Jeann Victor — [github.com/JeannVictor](https://github.com/JeannVictor)
 
----
+## Licença
 
-## 🎯 Objetivo do Repositório
-
-Este repositório documenta a implementação prática de algoritmos de processamento de imagens estudados na disciplina.
-
----
-
-## 👤 Autor
-
-Este repositório foi desenvolvido por **[Jeann Victor](https://github.com/JeannVictor)** como parte da disciplina de **Processamento de Imagens**.
-
----
-
-## 📜 Licença
-
-Este projeto está licenciado sob a [MIT License](./LICENSE). Consulte o arquivo LICENSE para mais detalhes.
-
----
-
-## 🚀 Comece a explorar!
-
-- 👉 [codigos](./codigos)
-- 👉 [trabalho_final](./trabalho_final) — Projeto final
-
----
-
-☮️ **Paz, Amor e Empatia!**
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
